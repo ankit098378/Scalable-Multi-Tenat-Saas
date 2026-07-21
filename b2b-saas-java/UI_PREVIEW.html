@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acme SaaS — UI Preview</title>
+<style>
+  :root {
+    --bg:#020617; --panel:#0f172a; --panel2:#1e293b; --border:#1e293b;
+    --text:#f1f5f9; --muted:#94a3b8; --accent:#4f46e5; --accent-h:#4338ca;
+    --accent-soft:rgba(99,102,241,.15); --accent-text:#a5b4fc; --danger:#dc2626; --ok:#16a34a;
+    --sidebar:#0f172a; --hover:#1e293b;
+  }
+  html:not(.dark){
+    --bg:#f8fafc; --panel:#ffffff; --panel2:#f1f5f9; --border:#e2e8f0;
+    --text:#0f172a; --muted:#64748b; --sidebar:#ffffff; --hover:#f1f5f9;
+    --accent-soft:#eef2ff; --accent-text:#4338ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--text);display:flex;min-height:100vh;transition:.2s}
+  a{color:var(--accent-text);text-decoration:none}
+  /* sidebar */
+  aside{width:240px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);
+        display:flex;flex-direction:column}
+  .brand{padding:20px 20px;font-size:18px;font-weight:800}
+  nav{display:flex;flex-direction:column;gap:4px;padding:0 12px}
+  nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--muted);font-size:14px;font-weight:500;cursor:pointer}
+  nav a:hover{background:var(--hover);color:var(--text)}
+  nav a.active{background:var(--accent-soft);color:var(--accent-text)}
+  .side-foot{margin-top:auto;padding:16px 20px}
+  .side-foot .lbl{font-size:11px;color:var(--muted)}
+  .side-foot .em{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ghost{margin-top:12px;width:100%;border:1px solid var(--border);background:transparent;color:var(--text);
+         padding:9px;border-radius:8px;font-size:14px;cursor:pointer}
+  /* main */
+  main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  header{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 32px;border-bottom:1px solid var(--border)}
+  .pill{border:1px solid var(--border);background:transparent;color:var(--text);padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+  select.pill{cursor:pointer}
+  .badge{background:var(--accent-soft);color:var(--accent-text);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;text-transform:capitalize}
+  .content{padding:32px;overflow-y:auto;flex:1}
+  h1{font-size:24px;font-weight:800;margin-bottom:24px}
+  /* cards / grid */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .stat .l{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+  .stat .v{font-size:26px;font-weight:800;margin-top:6px}
+  .stat .s{font-size:12px;color:var(--muted)}
+  /* table */
+  .tbl{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;padding:12px 16px;background:color-mix(in srgb,var(--panel2) 60%,transparent);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  td{padding:13px 16px;border-top:1px solid var(--border)}
+  .muted{color:var(--muted)}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent-text);text-transform:capitalize}
+  .tag.gray{background:var(--panel2);color:var(--muted)}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--accent-h)}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .btn.danger{background:var(--danger)}
+  .btn.subtle{background:transparent;border:1px solid var(--border);color:var(--text)}
+  .form-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:24px}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .field span{color:var(--muted)}
+  input,select{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-size:14px;font-family:inherit;outline:none}
+  .alert{padding:12px 14px;border-radius:8px;font-size:14px;margin-bottom:16px}
+  .alert.good{background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.4);color:#86efac}
+  html:not(.dark) .alert.good{color:#15803d}
+  .alert.info{background:var(--accent-soft);color:var(--accent-text)}
+  .alert.warn{background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.4);color:#fcd34d}
+  html:not(.dark) .alert.warn{color:#b45309}
+  code{background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;font-size:12px}
+  html:not(.dark) code{background:#0f172a;color:#e2e8f0}
+  /* billing */
+  .plans{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .plan{background:var(--panel);border:2px solid var(--border);border-radius:14px;padding:24px}
+  .plan.current{border-color:var(--accent)}
+  .plan h3{font-size:18px;font-weight:800}
+  .price{font-size:30px;font-weight:800;margin-top:4px}
+  .price small{font-size:13px;font-weight:400;color:var(--muted)}
+  .plan ul{list-style:none;margin:16px 0;font-size:13px;color:var(--muted);line-height:1.9}
+  .two-col{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .screen{display:none}.screen.on{display:block}
+  .notebar{font-size:12px;color:var(--muted);margin-bottom:24px}
+  .kbd{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand">⚡ Acme SaaS</div>
+    <nav>
+      <a class="nav active" data-s="dash">Dashboard</a>
+      <a class="nav" data-s="projects">Projects</a>
+      <a class="nav" data-s="members">Members</a>
+      <a class="nav" data-s="keys">API Keys</a>
+      <a class="nav" data-s="billing">Billing</a>
+      <a class="nav" data-s="settings">Settings</a>
+    </nav>
+    <div class="side-foot">
+      <div class="lbl">Signed in as</div>
+      <div class="em">owner@acme.dev</div>
+      <button class="ghost">Sign out</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <button class="pill" id="theme" onclick="toggleTheme()">🌙 Dark</button>
+      <select class="pill"><option>Acme Inc · OWNER</option><option>Globex · MEMBER</option></select>
+      <span class="badge">owner</span>
+    </header>
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="screen on" id="dash">
+        <h1>Dashboard</h1>
+        <div class="grid">
+          <div class="card stat"><div class="l">Active Tenant</div><div class="v" style="font-size:20px">Acme Inc</div><div class="s">acme</div></div>
+          <div class="card stat"><div class="l">Your Role</div><div class="v">Owner</div></div>
+          <div class="card stat"><div class="l">Plan</div><div class="v">Pro</div></div>
+          <div class="card stat"><div class="l">Projects</div><div class="v">3</div></div>
+          <div class="card stat"><div class="l">Members</div><div class="v">4</div></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="screen" id="projects">
+        <h1>Projects</h1>
+        <div class="form-row">
+          <div class="field"><span>Name</span><input value="" placeholder="Q3 Marketing Site" style="min-width:200px"/></div>
+          <div class="field"><span>Description</span><input style="min-width:260px" placeholder="Short summary…"/></div>
+          <button class="btn">Create project</button>
+        </div>
+        <div class="tbl">
+          <table><thead><tr><th>Name</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>
+            <tr><td><b>Website Redesign</b><div class="muted" style="font-size:12px">Seeded project: Website Redesign</div></td><td class="muted">active</td><td class="muted">Jul 21, 2026</td><td style="text-align:right"><button class="btn danger sm">Delete</button></td></tr>
+            <tr><td><b>Mobile App MVP</b><div class="muted" style="font-size:12px">Seeded project: Mobile App MVP</div></td><td class="muted">active</td><td class="muted">Jul 21, 2026</td><td style="text-align:right"><button class="btn danger sm">Delete</button></td></tr>
+            <tr><td><b>Data Migration</b><div class="muted" style="font-size:12px">Seeded project: Data Migration</div></td><td class="muted">active</td><td class="muted">Jul 21, 2026</td><td style="text-align:right"><button class="btn danger sm">Delete</button></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="screen" id="members">
+        <h1>Members</h1>
+        <div class="alert good">✅ Invitation created (email simulated in dev). Share this link:<br><code>https://app.acme.dev/invite?token=4f3b9a8c…</code></div>
+        <div class="form-row">
+          <div class="field"><span>Email (invite by email)</span><input placeholder="teammate@company.com" style="min-width:240px"/></div>
+          <div class="field"><span>Role</span><select><option>MEMBER</option><option>ADMIN</option><option>BILLING_ADMIN</option><option>GUEST</option></select></div>
+          <button class="btn">Send invite</button>
+        </div>
+        <div class="tbl" style="margin-bottom:20px">
+          <div style="padding:12px 16px;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--border)">Pending invitations</div>
+          <table><tbody>
+            <tr><td>newhire@acme.dev</td><td>Member</td><td class="muted" style="font-size:12px">Expires Jul 28, 2026</td><td style="text-align:right"><button class="btn subtle sm">Revoke</button></td></tr>
+          </tbody></table>
+        </div>
+        <div class="tbl">
+          <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody>
+            <tr><td>Acme Owner</td><td class="muted">owner@acme.dev</td><td><span class="tag">owner</span></td><td></td></tr>
+            <tr><td>Acme Admin</td><td class="muted">admin@acme.dev</td><td><span class="tag">admin</span></td><td style="text-align:right"><button class="btn danger sm">Remove</button></td></tr>
+            <tr><td>Acme Member</td><td class="muted">member@acme.dev</td><td><span class="tag">member</span></td><td style="text-align:right"><button class="btn danger sm">Remove</button></td></tr>
+            <tr><td>Acme Guest</td><td class="muted">guest@acme.dev</td><td><span class="tag">guest</span></td><td style="text-align:right"><button class="btn danger sm">Remove</button></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- API KEYS -->
+      <section class="screen" id="keys">
+        <h1>API Keys</h1>
+        <div class="alert good">✅ Key created — copy it now, it can't be retrieved again.<br><code>ak_live_8f2a9b7c1e4d6f0a3c5b9e8d7a2f4c6b…</code></div>
+        <div class="form-row">
+          <div class="field"><span>Label</span><input placeholder="Production server" style="min-width:260px"/></div>
+          <button class="btn">Generate key</button>
+        </div>
+        <div class="tbl">
+          <table><thead><tr><th>Label</th><th>Prefix</th><th>Last used</th><th>Status</th><th></th></tr></thead><tbody>
+            <tr><td><b>CI Pipeline</b></td><td class="muted"><code>ak_live_8f2a…</code></td><td class="muted">Jul 21, 2026, 4:12 PM</td><td><span class="tag">active</span></td><td style="text-align:right"><button class="btn danger sm">Revoke</button></td></tr>
+            <tr><td><b>Analytics Sync</b></td><td class="muted"><code>ak_live_a1b9…</code></td><td class="muted">never</td><td><span class="tag gray">revoked</span><td></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- BILLING -->
+      <section class="screen" id="billing">
+        <h1>Billing</h1>
+        <div class="notebar">Current plan: <b style="color:var(--text)">Pro</b> · status active · renews Aug 21, 2026</div>
+        <div class="plans">
+          <div class="plan"><h3>Free</h3><div class="price">$0<small>/mo</small></div><ul><li>✓ 100 req/min</li><li>✓ 3 members</li><li>✓ Community support</li></ul><button class="btn subtle" style="width:100%">Downgrade</button></div>
+          <div class="plan current"><h3>Pro</h3><div class="price">$49<small>/mo</small></div><ul><li>✓ 1,000 req/min</li><li>✓ Unlimited members</li><li>✓ Email support</li><li>✓ Audit logs</li></ul><button class="btn subtle" style="width:100%" disabled>Current plan</button></div>
+          <div class="plan"><h3>Enterprise</h3><div class="price">Custom<small></small></div><ul><li>✓ 10,000 req/min</li><li>✓ SSO / SAML</li><li>✓ Dedicated support</li><li>✓ SLA</li></ul><button class="btn" style="width:100%">Upgrade</button></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="screen" id="settings">
+        <h1>Settings</h1>
+        <div class="two-col">
+          <div class="card" style="padding:24px">
+            <h3 style="margin-bottom:16px">Profile</h3>
+            <div class="field" style="margin-bottom:16px"><span>Email (read-only)</span><input value="owner@acme.dev" style="opacity:.6" /></div>
+            <div class="field" style="margin-bottom:20px"><span>Full name</span><input value="Acme Owner" /></div>
+            <button class="btn">Save profile</button>
+          </div>
+          <div class="card" style="padding:24px">
+            <h3 style="margin-bottom:16px">Change password</h3>
+            <div class="field" style="margin-bottom:16px"><span>Current password</span><input type="password" value="••••••••••" /></div>
+            <div class="field" style="margin-bottom:20px"><span>New password (min 8 chars)</span><input type="password" placeholder="••••••••" /></div>
+            <button class="btn">Update password</button>
+          </div>
+          <div class="card" style="padding:24px">
+            <h3 style="margin-bottom:8px">Multi-factor authentication</h3>
+            <p class="muted" style="font-size:13px;margin-bottom:16px">Status flag only — OTP enforcement is a follow-up.</p>
+            <label style="display:inline-flex;gap:10px;align-items:center;font-size:14px"><input type="checkbox" style="width:16px;height:16px"/> Enable MFA</label>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+<script>
+  document.querySelectorAll('.nav').forEach(a=>{
+    a.onclick=()=>{
+      document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+      document.getElementById(a.dataset.s).classList.add('on');
+    };
+  });
+  function toggleTheme(){
+    const html=document.documentElement; html.classList.toggle('dark');
+    document.getElementById('theme').textContent = html.classList.contains('dark') ? '🌙 Dark' : '☀️ Light';
+  }
+</script>
+</body>
+</html>
